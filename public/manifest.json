@@ -1,0 +1,42 @@
+{
+  "name": "IM Produções Organização",
+  "short_name": "IM Organização",
+  "description": "Sistema de organização interna para agência audiovisual IM Produções",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#f97316",
+  "orientation": "any",
+  "categories": ["productivity", "business"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Meu Dia",
+      "url": "/meu-dia",
+      "description": "Ver tarefas de hoje"
+    },
+    {
+      "name": "Demandas",
+      "url": "/demandas",
+      "description": "Gerenciar demandas"
+    },
+    {
+      "name": "Financeiro",
+      "url": "/financeiro",
+      "description": "Controle financeiro"
+    }
+  ]
+}
