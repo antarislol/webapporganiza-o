@@ -3,17 +3,18 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import { AppProvider } from '@/lib/context/AppContext';
 import { Toaster } from 'react-hot-toast';
+import RegisterSW from '@/components/RegisterSW';
 
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'IM Produções — Organização',
-  description: 'Sistema de organização interna para agência audiovisual IM Produções',
+  title: 'Chronos Organization',
+  description: 'Sistema de organização interna para agência audiovisual',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'IM Organização',
+    title: 'Chronos Organization',
   },
   icons: {
     icon: '/icons/icon-192.png',
@@ -36,11 +37,13 @@ export default function RootLayout({
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="apple-touch-icon" href="/icons/icon-180.png" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body className={`${inter.className} bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-white antialiased`}>
         <AppProvider>
           {children}
+          <RegisterSW />
           <Toaster
             position="top-right"
             toastOptions={{

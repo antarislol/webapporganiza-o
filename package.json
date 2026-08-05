@@ -1,5 +1,5 @@
 {
-  "name": "iem-organizacao",
+  "name": "chronos-organization",
   "version": "0.1.0",
   "private": true,
   "main": "main.js",
@@ -9,29 +9,47 @@
     "start": "next start",
     "lint": "eslint",
     "dev:electron": "electron .",
-    "build:exe": "npm run build && electron-builder"
+    "build:exe": "npm run build && electron-builder",
+    "cap:sync": "npx cap sync",
+    "cap:android": "npx cap open android",
+    "cap:ios": "npx cap open ios",
+    "build:android": "npm run build && npx cap sync android",
+    "build:ios": "npm run build && npx cap sync ios"
   },
   "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/cli": "^8.5.0",
+    "@capacitor/core": "^8.5.0",
+    "@capacitor/ios": "^8.5.0",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@hookform/resolvers": "^5.4.0",
+    "@protobufjs/aspromise": "^1.1.2",
+    "@protobufjs/base64": "^1.1.2",
+    "@protobufjs/float": "^1.0.2",
+    "@protobufjs/path": "^1.1.2",
+    "@protobufjs/pool": "^1.1.0",
+    "@tailwindcss/oxide-win32-x64-msvc": "^4.3.3",
     "date-fns": "^4.4.0",
+    "electron-serve": "^3.0.1",
     "file-saver": "^2.0.5",
     "firebase": "^12.16.0",
     "jspdf": "^4.2.1",
+    "lodash.camelcase": "^4.3.0",
     "lucide-react": "^1.26.0",
     "next": "16.2.11",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-hook-form": "^7.82.0",
     "react-hot-toast": "^2.6.0",
+    "react-is": "^19.2.8",
     "recharts": "^3.10.0",
     "xlsx": "^0.18.5",
-    "zod": "^4.4.3",
-    "electron-serve": "^3.0.1"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -44,18 +62,26 @@
     "typescript": "^5"
   },
   "build": {
-    "appId": "com.improducoes.app",
-    "productName": "IM Producoes",
+    "appId": "com.chronos.organization",
+    "productName": "Chronos Organization",
     "directories": {
       "output": "release"
     },
-    "win": {
-      "target": "nsis",
-      "icon": "public/icons/icon-512.png"
-    },
     "files": [
       "out/**/*",
-      "main.js"
-    ]
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/icons/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Chronos Organization"
+    }
   }
 }

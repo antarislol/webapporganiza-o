@@ -1,4 +1,4 @@
-# IEM Produções Organização
+# Chronos Organization
 
 Sistema de organização interna para agência audiovisual — controle de clientes, demandas, cronogramas, eventos e financeiro com sincronização em tempo real via Firebase Firestore.
 
@@ -26,6 +26,8 @@ Sistema de organização interna para agência audiovisual — controle de clien
 - Node.js 18+
 - npm
 - Conta no Firebase (gratuita)
+- **Android Studio** (para compilar APK Android)
+- **Xcode** (para compilar app iOS — requer macOS)
 
 ---
 
@@ -35,7 +37,7 @@ Sistema de organização interna para agência audiovisual — controle de clien
 
 1. Acesse https://console.firebase.google.com
 2. Clique em **Adicionar projeto**
-3. Digite um nome (ex: `iem-organizacao`) e crie o projeto
+3. Digite um nome (ex: `chronos-organization`) e crie o projeto
 
 ### 2. Ativar Firestore
 
@@ -51,7 +53,7 @@ Sistema de organização interna para agência audiovisual — controle de clien
 
 ### 4. Criar o arquivo .env.local
 
-Na pasta `f:\im organizacao\iem-organizacao\`, crie um arquivo `.env.local`:
+Na pasta do projeto, crie um arquivo `.env.local`:
 
 ```
 NEXT_PUBLIC_FIREBASE_API_KEY=sua_api_key
@@ -67,17 +69,78 @@ NEXT_PUBLIC_FIREBASE_APP_ID=1:123456789:web:abc123
 ## Executar localmente
 
 ```bash
-cd "f:\im organizacao\iem-organizacao"
 npm run dev
 ```
 
-Acesse: http://localhost:3000
+Acesse: http://localhost:3001
 
 ---
 
 ## Regras do Firestore
 
 Acesse **Firebase Console → Firestore → Regras** e cole o conteúdo do arquivo `firestore.rules`.
+
+---
+
+## 📱 Instalar como App
+
+### PWA — Android e iOS (sem precisar compilar)
+
+O app já é uma **Progressive Web App** instalável diretamente pelo navegador:
+
+**Android / Chrome:**
+1. Acesse a URL no Chrome
+2. Menu (3 pontos) → **Adicionar à tela inicial**
+
+**iPhone / Safari:**
+1. Acesse a URL no Safari
+2. Botão Compartilhar → **Adicionar à Tela de Início**
+
+Funciona offline (service worker com cache da interface).
+
+---
+
+### Android — APK nativo (via Capacitor)
+
+1. Gere a build estática e sincronize o Capacitor:
+   ```bash
+   npm run build:android
+   ```
+2. Abra o projeto no Android Studio:
+   ```bash
+   npm run cap:android
+   ```
+3. No Android Studio, conecte um dispositivo ou use o emulador
+4. Clique em ▶ **Run** (ou `Build → Build Bundle(s) / APK(s) → Build APK(s)`)
+5. O APK será gerado em `android/app/build/outputs/apk/debug/`
+
+Para gerar um APK de produção assinado, configure o signing no Android Studio.
+
+---
+
+### iOS — App nativo (via Capacitor, requer macOS + Xcode)
+
+1. Gere a build estática e sincronize o Capacitor:
+   ```bash
+   npm run build:ios
+   ```
+2. Abra o projeto no Xcode:
+   ```bash
+   npm run cap:ios
+   ```
+3. No Xcode, selecione o dispositivo/simulador e clique em ▶ **Run**
+4. Para distribuir, vá em `Product → Archive` e envie à App Store Connect
+
+---
+
+### Windows — Executável .exe (via Electron)
+
+1. Gere a build estática e empacote com Electron:
+   ```bash
+   npm run build:exe
+   ```
+2. O instalador será gerado em `release/Chronos Organization Setup 0.1.0.exe`
+3. Execute o instalador para instalar no PC com atalhos na Área de Trabalho e Menu Iniciar
 
 ---
 
@@ -91,49 +154,46 @@ Acesse **Firebase Console → Firestore → Regras** e cole o conteúdo do arqui
 
 ---
 
-## Instalar como PWA no celular
-
-**Android / Chrome:**
-1. Acesse a URL no Chrome
-2. Menu (3 pontos) → **Adicionar à tela inicial**
-
-**iPhone / Safari:**
-1. Acesse a URL no Safari
-2. Botão Compartilhar → **Adicionar à Tela de Início**
-
----
-
 ## Estrutura do Projeto
 
 ```
 src/
-├── app/(app)/           # Páginas da aplicação
-│   ├── dashboard/
-│   ├── meu-dia/
-│   ├── demandas/
-│   ├── clientes/
-│   ├── cronogramas/
-│   ├── calendario/
-│   ├── eventos/
-│   ├── financeiro/
-│   ├── relatorios/
-│   └── configuracoes/
-├── components/
-│   ├── ui/              # Componentes base
-│   ├── layout/          # Sidebar, MobileNav, TopBar
-│   └── setup/           # Telas de configuração e PIN
-└── lib/
-    ├── firebase/        # CRUD e listeners em tempo real
-    ├── types/           # TypeScript interfaces
-    ├── utils/           # Formatadores e utilitários
-    └── context/         # AppContext
+  ├── app/(app)/           # Páginas da aplicação
+  │   ├── dashboard/
+  │   ├── meu-dia/
+  │   ├── demandas/
+  │   ├── clientes/
+  │   ├── cronogramas/
+  │   ├── calendario/
+  │   ├── eventos/
+  │   ├── financeiro/
+  │   ├── relatorios/
+  │   └── configuracoes/
+  ├── components/
+  │   ├── ui/              # Componentes base
+  │   ├── layout/          # Sidebar, MobileNav, TopBar
+  │   └── setup/           # Telas de configuração e PIN
+  └── lib/
+      ├── firebase/        # CRUD e listeners em tempo real
+      ├── types/           # TypeScript interfaces
+      ├── utils/           # Formatadores e utilitários
+      └── context/         # AppContext
+public/
+  ├── icons/               # Ícones PWA (192, 512, maskable, apple 180)
+  ├── sw.js                # Service worker para offline/instalabilidade
+  └── manifest.json        # Manifest da PWA
+android/                   # Projeto nativo Android (Capacitor)
+ios/                       # Projeto nativo iOS (Capacitor)
+build/                     # Recursos de build (ícone .ico para Electron)
+main.js                    # Entry point do Electron
+capacitor.config.ts        # Configuração do Capacitor
 ```
 
 ---
 
 ## Tecnologias
 
-- Next.js 14 + TypeScript
+- Next.js 16 + TypeScript
 - Tailwind CSS
 - Firebase Firestore (tempo real)
 - @dnd-kit (Kanban drag-and-drop)
@@ -141,6 +201,9 @@ src/
 - date-fns (datas em pt-BR)
 - react-hot-toast (notificações)
 - Lucide React (ícones)
+- Capacitor (apps Android/iOS nativos)
+- Electron (executável Windows)
+- Service Worker (PWA offline)
 
 ---
 
